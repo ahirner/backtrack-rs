@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1658059461772,
+  "lastUpdate": 1797613160429,
   "repoUrl": "https://github.com/ahirner/backtrack-rs",
   "entries": {
     "backtrack-rs criterion": [
@@ -153,6 +153,84 @@ window.BENCHMARK_DATA = {
             "name": "smaller-sample-size/total-sum 3^42",
             "value": 183813379,
             "range": "± 11043368",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "a.hirner@gmail.com",
+            "name": "ahirner",
+            "username": "ahirner"
+          },
+          "committer": {
+            "email": "6055037+ahirner@users.noreply.github.com",
+            "name": "Alexander Hirner",
+            "username": "ahirner"
+          },
+          "distinct": true,
+          "id": "eb5e3b4602fc1ed3468de739470d3e73e7ee66b5",
+          "message": "fix: install cargo-criterion via cargo",
+          "timestamp": "2026-12-18T17:55:47+01:00",
+          "tree_id": "9be0332c3428f0d3ff17563be7db3c35d75e3635",
+          "url": "https://github.com/ahirner/backtrack-rs/commit/eb5e3b4602fc1ed3468de739470d3e73e7ee66b5"
+        },
+        "date": 1797613160113,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "n-queens 5",
+            "value": 3705,
+            "range": "± 79",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "n-queens 9",
+            "value": 1957261,
+            "range": "± 18355",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "smaller-sample-size/n-queens 10",
+            "value": 10229921,
+            "range": "± 9321",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "smaller-sample-size/n-queens 11",
+            "value": 59376374,
+            "range": "± 110014",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "bit-queens 9",
+            "value": 1389937,
+            "range": "± 22284",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "smaller-sample-size/bit-queens 10",
+            "value": 6825237,
+            "range": "± 147139",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "smaller-sample-size/bit-queens 11",
+            "value": 36177908,
+            "range": "± 156636",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "total-sum 3^3",
+            "value": 653,
+            "range": "± 11",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "smaller-sample-size/total-sum 3^42",
+            "value": 64893147,
+            "range": "± 475263",
             "unit": "ns/iter"
           }
         ]
