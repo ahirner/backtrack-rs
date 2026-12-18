@@ -49,11 +49,8 @@ where
 
     fn next(&mut self) -> Option<Self::Item> {
         // todo: push/pop less
-        let mut index = match self.solution_indices.pop() {
-            Some(index) => index,
-            // terminated by backtracking
-            None => return None,
-        };
+        // terminated by backtracking
+        let mut index = self.solution_indices.pop()?;
 
         let candidate = self.value(index);
         let position = self.solution_indices.len();

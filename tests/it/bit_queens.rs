@@ -16,7 +16,7 @@ fn equivalent_n_queens() {
         let b_queens = BitQueens::new(n);
         let b_solver = IterSolveCached::new(&b_queens);
 
-        let both = n_solver.into_iter().zip(b_solver.into_iter());
+        let both = n_solver.into_iter().zip(b_solver);
 
         for (i, (n_solution, b_solution)) in both.enumerate() {
             assert_eq!(n_solution, b_solution, "No match at n: {}, i: {}", n, i);
