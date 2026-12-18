@@ -43,11 +43,8 @@ impl<'p, P: Scope<'p, T> + Check<T>, T> Iterator for IterSolveNaive<'p, P, T> {
 
     fn next(&mut self) -> Option<Self::Item> {
         // todo: push/pop less
-        let mut index = match self.solution_indices.pop() {
-            Some(index) => index,
-            // terminated through backtracking
-            None => return None,
-        };
+        // terminated through backtracking
+        let mut index = self.solution_indices.pop()?;
 
         let candidate = self.value(index);
         let sat = self.problem.extends_sat(self.solution.as_slice(), &candidate);

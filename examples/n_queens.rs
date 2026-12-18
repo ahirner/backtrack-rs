@@ -6,11 +6,8 @@ use backtrack::solvers::{IterSolveCached, IterSolveNaive};
 fn main() -> Result<(), Box<dyn Error>> {
     let args: Vec<String> = std::env::args().collect();
 
-    let usage = Err(format!(
-        "Use: {} <n> <bit|int> (defaults to `bit` up to usize width)",
-        &args[0]
-    )
-    .into());
+    let usage =
+        Err(format!("Use: {} <n> <bit|int> (defaults to `bit` up to usize width)", args[0]).into());
 
     let (n, bit) = match args.len() {
         2 => {

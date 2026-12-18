@@ -3,7 +3,6 @@ on:
     branches:
       - main
   workflow_dispatch:
-    inputs: {}
 
 name: bench
 
@@ -16,21 +15,14 @@ jobs:
     name: bench
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions-rs/toolchain@v1
-        with:
-          profile: minimal
-          toolchain: stable
-          override: true
-      - name: Install cargo-criterion
-        uses: actions-rs/install@v0.1
-        with:
-          crate: cargo-criterion
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: taiki-e/install-action@cargo-criterion
       - name: Run benchmarks
         # numbers are printed to stderr...
         run: cargo criterion --output-format=bencher 3>&1 1>&2 2>&3 | tee output.txt
       - name: Upload criterion report
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v7
         with:
           name: criterion
           path: target/criterion

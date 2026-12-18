@@ -13,11 +13,7 @@ impl Scope<'_> for VarSizedProblem {
     }
 
     fn value(&self, _index: usize) -> usize {
-        if !self.is_empty() {
-            0
-        } else {
-            unreachable!()
-        }
+        if !self.is_empty() { 0 } else { unreachable!() }
     }
 
     fn len(&self) -> usize {
