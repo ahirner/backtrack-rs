@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
-      - uses: taiki-e/install-action@cargo-criterion
+      - run: cargo install cargo-criterion --locked
       - name: Run benchmarks
         # numbers are printed to stderr...
         run: cargo criterion --output-format=bencher 3>&1 1>&2 2>&3 | tee output.txt
