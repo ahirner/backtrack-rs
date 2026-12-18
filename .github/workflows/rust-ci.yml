@@ -40,7 +40,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
-      - uses: taiki-e/install-action@cargo-sync-readme
+      - run: cargo install cargo-sync-readme --locked
       - name: rustfmt
         run: cargo fmt --all -- --check
       - name: clippy
